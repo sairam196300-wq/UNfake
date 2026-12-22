@@ -1,111 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* Light theme — Stitch Steel-Blue Console */
+  --color-primary: 2 132 199;
+  --color-primary-text: 3 105 161;
+  --color-on-primary: 255 255 255;
+  --color-primary-muted: 224 242 254;
+  --color-surface: 244 247 250;
+  --color-surface-nav: 255 255 255;
+  --color-surface-panel: 255 255 255;
+  --color-surface-recessed: 237 242 247;
+  --color-surface-elevated: 226 232 240;
+  --color-on-surface: 15 23 42;
+  --color-on-surface-muted: 71 85 105;
+  --color-border-panel: 203 213 225;
+  --color-border-recessed: 203 213 225;
+  --color-verified: 5 150 105;
+  --color-verified-text: 4 120 87;
+  --color-on-verified: 255 255 255;
+  --color-verified-tint: 236 253 245;
+  --color-warning: 217 119 6;
+  --color-on-warning: 255 255 255;
+  --color-tampered: 220 38 38;
+  --color-tampered-text: 185 28 28;
+  --color-on-tampered: 255 255 255;
+}
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+.dark {
+  /* Dark theme — Stitch Precision Obsidian-Violet Console */
+  --color-primary: 51 0 114;
+  --color-primary-text: 189 153 255;
+  --color-on-primary: 255 255 255;
+  --color-primary-muted: 38 0 88;
+  --color-surface: 12 7 20;
+  --color-surface-nav: 17 11 29;
+  --color-surface-panel: 23 16 38;
+  --color-surface-recessed: 8 4 14;
+  --color-surface-elevated: 34 24 56;
+  --color-on-surface: 243 237 252;
+  --color-on-surface-muted: 176 168 183;
+  --color-border-panel: 62 20 124;
+  --color-border-recessed: 41 18 77;
+  --color-verified: 16 185 129;
+  --color-verified-text: 16 185 129;
+  --color-on-verified: 8 4 14;
+  --color-verified-tint: 10 38 31;
+  --color-warning: 245 158 11;
+  --color-on-warning: 8 4 14;
+  --color-tampered: 239 68 68;
+  --color-tampered-text: 239 68 68;
+  --color-on-tampered: 8 4 14;
+}
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  body {
+    @apply bg-surface text-on-surface font-body antialiased;
+  }
+
+  ::selection {
+    background-color: rgb(var(--color-primary-text) / 0.28);
+    color: rgb(var(--color-on-surface));
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
   }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  .print-sheet {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    max-width: 100% !important;
+    padding: 24px !important;
   }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }
