@@ -68,3 +68,5 @@ Frontend API helpers in `src/services/veriDnaApi.js` map directly to:
    npm run build
    npm run lint
    ```
+## Deployment
+- Production deployment configured on Vercel.
