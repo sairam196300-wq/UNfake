@@ -31,8 +31,8 @@ Frontend API helpers in `src/services/veriDnaApi.js` map directly to:
 
 | Table | Columns |
 | :--- | :--- |
-| **`veridna_keys`** | `user_id`, `dna_handle`, `public_key_jwk`, `key_fingerprint` |
-| **`veridna_records`** | `asset_id`, `user_id`, `key_fingerprint`, `pixel_sha256`, `dhash_hex`, `signature_hex`, `media_width`, `media_height`, `issued_at` |
+| **`UNfake_keys`** | `user_id`, `dna_handle`, `public_key_jwk`, `key_fingerprint` |
+| **`UNfake_records`** | `asset_id`, `user_id`, `key_fingerprint`, `pixel_sha256`, `dhash_hex`, `signature_hex`, `media_width`, `media_height`, `issued_at` |
 
 > Note: Never put Supabase secret keys or `service_role` keys in frontend code or `.env.local`. Only the public `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` are used in the browser.
 
@@ -60,7 +60,7 @@ Frontend API helpers in `src/services/veriDnaApi.js` map directly to:
 
 4. **Run automated crypto & LSB steganography tests**
    ```bash
-   node tests/veridna.test.mjs
+   node tests/UNfake.test.mjs
    ```
 
 5. **Build & lint for production**
