@@ -1,4 +1,4 @@
-# VeriDNA — Phase 1 MVP
+# UNfake — Phase 1 MVP
 
 VeriDNA is a client-side cryptographic media-signing and tamper-detection web app built with **React + Vite**, **Tailwind CSS**, **Web Crypto API**, **IndexedDB**, and **Supabase** metadata storage.
 
